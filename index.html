@@ -1,0 +1,575 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Group Game Points Calculator</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display&family=Space+Grotesk:wght@400;500;600&display=swap" rel="stylesheet">
+    <style>
+      :root {
+        --bg: #f7f2e8;
+        --bg-deep: #efe4cf;
+        --ink: #201a17;
+        --muted: #5a4f46;
+        --accent: #d66b2c;
+        --accent-dark: #a24b1c;
+        --panel: #fff7ea;
+        --grid: #e6d7c0;
+        --leader: #ffe2b2;
+        --shadow: 0 16px 40px rgba(36, 26, 20, 0.18);
+      }
+
+      * {
+        box-sizing: border-box;
+      }
+
+      body {
+        margin: 0;
+        font-family: "Space Grotesk", "Segoe UI", Tahoma, sans-serif;
+        color: var(--ink);
+        background: radial-gradient(circle at top, #fff6df 0%, var(--bg) 50%, var(--bg-deep) 100%);
+        min-height: 100vh;
+      }
+
+      .page {
+        max-width: 1100px;
+        margin: 0 auto;
+        padding: 48px 20px 72px;
+        display: grid;
+        gap: 32px;
+      }
+
+      header {
+        display: grid;
+        gap: 12px;
+        padding: 28px 32px;
+        background: linear-gradient(135deg, #fff0d2, #f8e1c2);
+        border-radius: 20px;
+        box-shadow: var(--shadow);
+        position: relative;
+        overflow: hidden;
+        animation: rise 700ms ease-out;
+      }
+
+      header::after {
+        content: "";
+        position: absolute;
+        right: -40px;
+        top: -60px;
+        width: 200px;
+        height: 200px;
+        background: radial-gradient(circle, rgba(214, 107, 44, 0.25), transparent 70%);
+        border-radius: 50%;
+      }
+
+      h1 {
+        font-family: "DM Serif Display", "Times New Roman", serif;
+        font-size: clamp(2rem, 3vw, 3rem);
+        margin: 0;
+      }
+
+      header p {
+        margin: 0;
+        color: var(--muted);
+        max-width: 60ch;
+      }
+
+      .panel {
+        background: var(--panel);
+        border-radius: 20px;
+        padding: 24px;
+        box-shadow: var(--shadow);
+        animation: rise 850ms ease-out;
+      }
+
+      .controls {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 12px;
+        align-items: center;
+        margin-bottom: 18px;
+      }
+
+      button {
+        font-family: "Space Grotesk", "Segoe UI", Tahoma, sans-serif;
+        font-size: 0.95rem;
+        padding: 10px 16px;
+        border-radius: 999px;
+        border: 1px solid var(--accent-dark);
+        background: var(--accent);
+        color: #fffaf4;
+        cursor: pointer;
+        transition: transform 180ms ease, box-shadow 180ms ease, background 180ms ease;
+      }
+
+      button.secondary {
+        background: transparent;
+        color: var(--accent-dark);
+        border-color: var(--accent-dark);
+      }
+
+      button:hover {
+        transform: translateY(-2px);
+        box-shadow: 0 8px 18px rgba(214, 107, 44, 0.35);
+      }
+
+      .table-wrap {
+        overflow-x: auto;
+        border-radius: 16px;
+        border: 1px solid var(--grid);
+        background: #fffdf8;
+      }
+
+      table {
+        width: 100%;
+        border-collapse: collapse;
+        min-width: 820px;
+      }
+
+      thead th {
+        font-size: 0.85rem;
+        text-transform: uppercase;
+        letter-spacing: 0.08em;
+        color: var(--muted);
+        padding: 14px 10px;
+        border-bottom: 1px solid var(--grid);
+      }
+
+      tbody td {
+        padding: 12px 10px;
+        border-bottom: 1px solid var(--grid);
+      }
+
+      tbody tr:last-child td {
+        border-bottom: none;
+      }
+
+      tbody tr.leader {
+        background: var(--leader);
+      }
+
+      input[type="text"],
+      input[type="number"] {
+        width: 100%;
+        padding: 8px 10px;
+        border-radius: 10px;
+        border: 1px solid #ccb79d;
+        background: #fff;
+        font-family: inherit;
+        font-size: 0.95rem;
+      }
+
+      input[type="number"] {
+        text-align: center;
+      }
+
+      .group-cell {
+        display: flex;
+        align-items: center;
+        gap: 12px;
+        min-width: 220px;
+      }
+
+      .avatar {
+        width: 48px;
+        height: 48px;
+        border-radius: 50%;
+        display: grid;
+        place-items: center;
+        font-weight: 600;
+        color: #6a4f3b;
+        background: #f4e3cb;
+        border: 2px solid #d9c1a2;
+        text-transform: uppercase;
+        background-size: cover;
+        background-position: center;
+      }
+
+      .avatar.has-image {
+        color: transparent;
+      }
+
+      .group-info {
+        display: grid;
+        gap: 6px;
+        min-width: 140px;
+      }
+
+      .file-btn {
+        display: inline-flex;
+        align-items: center;
+        justify-content: center;
+        padding: 6px 12px;
+        border-radius: 999px;
+        border: 1px dashed #b88d6a;
+        background: #fff2dd;
+        color: var(--accent-dark);
+        font-size: 0.75rem;
+        cursor: pointer;
+      }
+
+      .file-btn input {
+        display: none;
+      }
+
+      .score-cell {
+        min-width: 120px;
+      }
+
+      .total-cell {
+        font-weight: 600;
+        text-align: center;
+      }
+
+      .leaderboard {
+        display: grid;
+        gap: 12px;
+        background: #fffdf8;
+        border-radius: 18px;
+        padding: 20px;
+        border: 1px solid var(--grid);
+        animation: rise 1s ease-out;
+      }
+
+      .leaderboard h2 {
+        margin: 0;
+        font-family: "DM Serif Display", "Times New Roman", serif;
+      }
+
+      .leaderboard ol {
+        margin: 0;
+        padding-left: 22px;
+      }
+
+      .leaderboard li {
+        padding: 6px 0;
+      }
+
+      .hint {
+        font-size: 0.9rem;
+        color: var(--muted);
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(12px);
+        }
+        to {
+          opacity: 1;
+          transform: translateY(0);
+        }
+      }
+
+      @media (max-width: 720px) {
+        .page {
+          padding: 32px 16px 56px;
+        }
+
+        header {
+          padding: 22px;
+        }
+
+        .controls {
+          flex-direction: column;
+          align-items: stretch;
+        }
+
+        button {
+          width: 100%;
+        }
+      }
+    </style>
+  </head>
+  <body>
+    <div class="page">
+      <header>
+        <h1>TABOO GAMES BY GROUP 1</h1>
+      </header>
+
+      <section class="panel" aria-label="Points table">
+        <div class="controls">
+          <button id="addGroup">Add Group</button>
+          <button class="secondary" id="reset">Reset Scores</button>
+          <span class="hint">Tip: Easy=1, Medium=2, Hard=3. Each forbidden word is -1 point.</span>
+        </div>
+
+        <div class="table-wrap">
+          <table id="scoreTable">
+            <thead>
+              <tr>
+                <th>Group</th>
+                <th>Easy (x1)</th>
+                <th>Medium (x2)</th>
+                <th>Hard (x3)</th>
+                <th>Forbidden Words</th>
+                <th>Total</th>
+              </tr>
+            </thead>
+            <tbody>
+              <tr>
+                <td class="group-cell">
+                  <div class="avatar" aria-hidden="true"></div>
+                  <div class="group-info">
+                    <input type="text" value="Group 2" data-role="group-name" aria-label="Group name">
+                    <label class="file-btn">Add image
+                      <input type="file" accept="image/*" data-role="group-image" aria-label="Group image">
+                    </label>
+                  </div>
+                </td>
+                <td class="score-cell"><input type="number" value="5" data-role="easy-count" aria-label="Crimson Owls easy words"></td>
+                <td class="score-cell"><input type="number" value="3" data-role="medium-count" aria-label="Crimson Owls medium words"></td>
+                <td class="score-cell"><input type="number" value="4" data-role="hard-count" aria-label="Crimson Owls hard words"></td>
+                <td class="score-cell"><input type="number" value="0" data-role="forbidden-count" aria-label="Crimson Owls forbidden words"></td>
+                <td class="total-cell">0</td>
+              </tr>
+              <tr>
+                <td class="group-cell">
+                  <div class="avatar" aria-hidden="true"></div>
+                  <div class="group-info">
+                    <input type="text" value="Group 3" data-role="group-name" aria-label="Group name">
+                    <label class="file-btn">Add image
+                      <input type="file" accept="image/*" data-role="group-image" aria-label="Group image">
+                    </label>
+                  </div>
+                </td>
+                <td class="score-cell"><input type="number" value="2" data-role="easy-count" aria-label="Golden Foxes easy words"></td>
+                <td class="score-cell"><input type="number" value="6" data-role="medium-count" aria-label="Golden Foxes medium words"></td>
+                <td class="score-cell"><input type="number" value="1" data-role="hard-count" aria-label="Golden Foxes hard words"></td>
+                <td class="score-cell"><input type="number" value="0" data-role="forbidden-count" aria-label="Golden Foxes forbidden words"></td>
+                <td class="total-cell">0</td>
+              </tr>
+              <tr>
+                <td class="group-cell">
+                  <div class="avatar" aria-hidden="true"></div>
+                  <div class="group-info">
+                    <input type="text" value="Group 5" data-role="group-name" aria-label="Group name">
+                    <label class="file-btn">Add image
+                      <input type="file" accept="image/*" data-role="group-image" aria-label="Group image">
+                    </label>
+                  </div>
+                </td>
+                <td class="score-cell"><input type="number" value="4" data-role="easy-count" aria-label="Slate Wolves easy words"></td>
+                <td class="score-cell"><input type="number" value="2" data-role="medium-count" aria-label="Slate Wolves medium words"></td>
+                <td class="score-cell"><input type="number" value="5" data-role="hard-count" aria-label="Slate Wolves hard words"></td>
+                <td class="score-cell"><input type="number" value="0" data-role="forbidden-count" aria-label="Slate Wolves forbidden words"></td>
+                <td class="total-cell">0</td>
+              </tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+
+      <section class="leaderboard" aria-live="polite">
+        <h2>Leaderboard</h2>
+        <ol id="leaderList"></ol>
+      </section>
+    </div>
+
+    <script>
+      const table = document.getElementById("scoreTable");
+      const leaderList = document.getElementById("leaderList");
+      const addGroupButton = document.getElementById("addGroup");
+      const resetButton = document.getElementById("reset");
+
+      function getInitials(name) {
+        return (
+          name
+            .trim()
+            .split(/\s+/)
+            .filter(Boolean)
+            .slice(0, 2)
+            .map((word) => word[0])
+            .join("")
+            .toUpperCase() || "G"
+        );
+      }
+
+      function syncAvatarText(row) {
+        const avatar = row.querySelector(".avatar");
+        const nameInput = row.querySelector('[data-role="group-name"]');
+        if (!avatar || !nameInput) {
+          return;
+        }
+        if (avatar.classList.contains("has-image")) {
+          return;
+        }
+        avatar.textContent = getInitials(nameInput.value || "Group");
+      }
+
+      function handleImageUpload(row, input) {
+        const avatar = row.querySelector(".avatar");
+        if (!avatar) {
+          return;
+        }
+        const file = input.files && input.files[0];
+        if (!file) {
+          avatar.style.backgroundImage = "";
+          avatar.classList.remove("has-image");
+          syncAvatarText(row);
+          return;
+        }
+        const reader = new FileReader();
+        reader.onload = (event) => {
+          const result = event.target && event.target.result;
+          if (typeof result === "string") {
+            avatar.style.backgroundImage = `url(\"${result}\")`;
+            avatar.classList.add("has-image");
+            avatar.textContent = "";
+          }
+        };
+        reader.readAsDataURL(file);
+      }
+
+      function getCount(row, role) {
+        const input = row.querySelector(`[data-role="${role}"]`);
+        const value = Number(input ? input.value : 0);
+        return Number.isNaN(value) ? 0 : value;
+      }
+
+      function createCountCell(role, label, value) {
+        const cell = document.createElement("td");
+        cell.className = "score-cell";
+        const input = document.createElement("input");
+        input.type = "number";
+        input.value = value;
+        input.setAttribute("data-role", role);
+        input.setAttribute("aria-label", label);
+        cell.appendChild(input);
+        return cell;
+      }
+
+      function updateTotals() {
+        const rows = Array.from(table.tBodies[0].rows);
+        const totals = [];
+
+        rows.forEach((row) => {
+          const cells = Array.from(row.cells);
+          const nameInput = row.querySelector('[data-role="group-name"]');
+          const name = nameInput && nameInput.value.trim() ? nameInput.value.trim() : "Untitled Group";
+
+          const easy = getCount(row, "easy-count");
+          const medium = getCount(row, "medium-count");
+          const hard = getCount(row, "hard-count");
+          const forbidden = getCount(row, "forbidden-count");
+          const total = easy * 1 + medium * 2 + hard * 3 - forbidden;
+
+          cells[cells.length - 1].textContent = total.toString();
+          totals.push({ name, total, row });
+        });
+
+        totals.sort((a, b) => b.total - a.total);
+        const topScore = totals.length ? totals[0].total : 0;
+
+        rows.forEach((row) => row.classList.remove("leader"));
+        totals.forEach((entry) => {
+          if (entry.total === topScore && totals.length > 0) {
+            entry.row.classList.add("leader");
+          }
+        });
+
+        leaderList.innerHTML = "";
+        totals.forEach((entry) => {
+          const item = document.createElement("li");
+          item.textContent = `${entry.name}: ${entry.total} pts`;
+          leaderList.appendChild(item);
+        });
+      }
+
+      function addGroup() {
+        const row = document.createElement("tr");
+
+        const groupCell = document.createElement("td");
+        groupCell.className = "group-cell";
+        const avatar = document.createElement("div");
+        avatar.className = "avatar";
+        avatar.setAttribute("aria-hidden", "true");
+
+        const groupInfo = document.createElement("div");
+        groupInfo.className = "group-info";
+        const nameInput = document.createElement("input");
+        nameInput.type = "text";
+        nameInput.placeholder = "New group";
+        nameInput.setAttribute("data-role", "group-name");
+        nameInput.setAttribute("aria-label", "Group name");
+
+        const fileLabel = document.createElement("label");
+        fileLabel.className = "file-btn";
+        fileLabel.textContent = "Add image";
+        const fileInput = document.createElement("input");
+        fileInput.type = "file";
+        fileInput.accept = "image/*";
+        fileInput.setAttribute("data-role", "group-image");
+        fileInput.setAttribute("aria-label", "Group image");
+        fileLabel.appendChild(fileInput);
+
+        groupInfo.append(nameInput, fileLabel);
+        groupCell.append(avatar, groupInfo);
+        row.appendChild(groupCell);
+
+        row.appendChild(createCountCell("easy-count", "Easy words", "0"));
+        row.appendChild(createCountCell("medium-count", "Medium words", "0"));
+        row.appendChild(createCountCell("hard-count", "Hard words", "0"));
+        row.appendChild(createCountCell("forbidden-count", "Forbidden words", "0"));
+
+        const totalCell = document.createElement("td");
+        totalCell.className = "total-cell";
+        totalCell.textContent = "0";
+        row.appendChild(totalCell);
+
+        table.tBodies[0].appendChild(row);
+        attachInputListeners(row);
+        syncAvatarText(row);
+        updateTotals();
+      }
+
+      function resetScores() {
+        table.tBodies[0].querySelectorAll('input[type="number"]').forEach((input) => {
+          input.value = "0";
+        });
+        updateTotals();
+      }
+
+      function bindOnce(element, eventName, handler) {
+        if (!element || element.dataset.bound === "true") {
+          return;
+        }
+        element.addEventListener(eventName, handler);
+        element.dataset.bound = "true";
+      }
+
+      function attachInputListeners(scope) {
+        const root = scope || table.tBodies[0];
+        root.querySelectorAll('input[type="number"]').forEach((input) => {
+          bindOnce(input, "input", updateTotals);
+        });
+        root.querySelectorAll('[data-role="group-name"]').forEach((input) => {
+          bindOnce(input, "input", () => {
+            const row = input.closest("tr");
+            if (row) {
+              syncAvatarText(row);
+            }
+            updateTotals();
+          });
+        });
+        root.querySelectorAll('[data-role="group-image"]').forEach((input) => {
+          bindOnce(input, "change", () => {
+            const row = input.closest("tr");
+            if (row) {
+              handleImageUpload(row, input);
+            }
+          });
+        });
+      }
+
+      addGroupButton.addEventListener("click", addGroup);
+      resetButton.addEventListener("click", resetScores);
+
+      attachInputListeners(table.tBodies[0]);
+      Array.from(table.tBodies[0].rows).forEach((row) => syncAvatarText(row));
+      updateTotals();
+    </script>
+  </body>
+</html>
