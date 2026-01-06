@@ -115,6 +115,35 @@
         box-shadow: 0 8px 18px rgba(214, 107, 44, 0.35);
       }
 
+      .stepper {
+        display: flex;
+        align-items: center;
+        gap: 8px;
+      }
+
+      .stepper input {
+        flex: 1;
+        width: auto;
+        min-width: 56px;
+      }
+
+      .stepper-btn {
+        width: 32px;
+        height: 32px;
+        padding: 0;
+        border-radius: 10px;
+        border: 1px solid #caa67c;
+        background: #fff2dd;
+        color: var(--accent-dark);
+        font-weight: 600;
+        line-height: 1;
+      }
+
+      .stepper-btn:hover {
+        transform: translateY(-1px);
+        box-shadow: 0 6px 12px rgba(214, 107, 44, 0.25);
+      }
+
       .table-wrap {
         overflow-x: auto;
         border-radius: 16px;
@@ -407,10 +436,34 @@
                     </label>
                   </div>
                 </td>
-                <td class="score-cell" data-label="Easy (x1)"><input type="number" value="0" data-role="easy-count" aria-label="Crimson Owls easy words"></td>
-                <td class="score-cell" data-label="Medium (x2)"><input type="number" value="0" data-role="medium-count" aria-label="Crimson Owls medium words"></td>
-                <td class="score-cell" data-label="Hard (x3)"><input type="number" value="0" data-role="hard-count" aria-label="Crimson Owls hard words"></td>
-                <td class="score-cell" data-label="Forbidden Words"><input type="number" value="0" data-role="forbidden-count" aria-label="Crimson Owls forbidden words"></td>
+                <td class="score-cell" data-label="Easy (x1)">
+                  <div class="stepper">
+                    <button class="stepper-btn" type="button" data-action="decrease" aria-label="Decrease easy words">-</button>
+                    <input type="number" value="0" min="0" step="1" data-role="easy-count" aria-label="Easy words">
+                    <button class="stepper-btn" type="button" data-action="increase" aria-label="Increase easy words">+</button>
+                  </div>
+                </td>
+                <td class="score-cell" data-label="Medium (x2)">
+                  <div class="stepper">
+                    <button class="stepper-btn" type="button" data-action="decrease" aria-label="Decrease medium words">-</button>
+                    <input type="number" value="0" min="0" step="1" data-role="medium-count" aria-label="Medium words">
+                    <button class="stepper-btn" type="button" data-action="increase" aria-label="Increase medium words">+</button>
+                  </div>
+                </td>
+                <td class="score-cell" data-label="Hard (x3)">
+                  <div class="stepper">
+                    <button class="stepper-btn" type="button" data-action="decrease" aria-label="Decrease hard words">-</button>
+                    <input type="number" value="0" min="0" step="1" data-role="hard-count" aria-label="Hard words">
+                    <button class="stepper-btn" type="button" data-action="increase" aria-label="Increase hard words">+</button>
+                  </div>
+                </td>
+                <td class="score-cell" data-label="Forbidden Words">
+                  <div class="stepper">
+                    <button class="stepper-btn" type="button" data-action="decrease" aria-label="Decrease forbidden words">-</button>
+                    <input type="number" value="0" min="0" step="1" data-role="forbidden-count" aria-label="Forbidden words">
+                    <button class="stepper-btn" type="button" data-action="increase" aria-label="Increase forbidden words">+</button>
+                  </div>
+                </td>
                 <td class="total-cell" data-label="Total">0</td>
               </tr>
               <tr>
@@ -423,10 +476,34 @@
                     </label>
                   </div>
                 </td>
-                <td class="score-cell" data-label="Easy (x1)"><input type="number" value="0" data-role="easy-count" aria-label="Golden Foxes easy words"></td>
-                <td class="score-cell" data-label="Medium (x2)"><input type="number" value="0" data-role="medium-count" aria-label="Golden Foxes medium words"></td>
-                <td class="score-cell" data-label="Hard (x3)"><input type="number" value="0" data-role="hard-count" aria-label="Golden Foxes hard words"></td>
-                <td class="score-cell" data-label="Forbidden Words"><input type="number" value="0" data-role="forbidden-count" aria-label="Golden Foxes forbidden words"></td>
+                <td class="score-cell" data-label="Easy (x1)">
+                  <div class="stepper">
+                    <button class="stepper-btn" type="button" data-action="decrease" aria-label="Decrease easy words">-</button>
+                    <input type="number" value="0" min="0" step="1" data-role="easy-count" aria-label="Easy words">
+                    <button class="stepper-btn" type="button" data-action="increase" aria-label="Increase easy words">+</button>
+                  </div>
+                </td>
+                <td class="score-cell" data-label="Medium (x2)">
+                  <div class="stepper">
+                    <button class="stepper-btn" type="button" data-action="decrease" aria-label="Decrease medium words">-</button>
+                    <input type="number" value="0" min="0" step="1" data-role="medium-count" aria-label="Medium words">
+                    <button class="stepper-btn" type="button" data-action="increase" aria-label="Increase medium words">+</button>
+                  </div>
+                </td>
+                <td class="score-cell" data-label="Hard (x3)">
+                  <div class="stepper">
+                    <button class="stepper-btn" type="button" data-action="decrease" aria-label="Decrease hard words">-</button>
+                    <input type="number" value="0" min="0" step="1" data-role="hard-count" aria-label="Hard words">
+                    <button class="stepper-btn" type="button" data-action="increase" aria-label="Increase hard words">+</button>
+                  </div>
+                </td>
+                <td class="score-cell" data-label="Forbidden Words">
+                  <div class="stepper">
+                    <button class="stepper-btn" type="button" data-action="decrease" aria-label="Decrease forbidden words">-</button>
+                    <input type="number" value="0" min="0" step="1" data-role="forbidden-count" aria-label="Forbidden words">
+                    <button class="stepper-btn" type="button" data-action="increase" aria-label="Increase forbidden words">+</button>
+                  </div>
+                </td>
                 <td class="total-cell" data-label="Total">0</td>
               </tr>
               <tr>
@@ -439,10 +516,34 @@
                     </label>
                   </div>
                 </td>
-                <td class="score-cell" data-label="Easy (x1)"><input type="number" value="0" data-role="easy-count" aria-label="Slate Wolves easy words"></td>
-                <td class="score-cell" data-label="Medium (x2)"><input type="number" value="0" data-role="medium-count" aria-label="Slate Wolves medium words"></td>
-                <td class="score-cell" data-label="Hard (x3)"><input type="number" value="0" data-role="hard-count" aria-label="Slate Wolves hard words"></td>
-                <td class="score-cell" data-label="Forbidden Words"><input type="number" value="0" data-role="forbidden-count" aria-label="Slate Wolves forbidden words"></td>
+                <td class="score-cell" data-label="Easy (x1)">
+                  <div class="stepper">
+                    <button class="stepper-btn" type="button" data-action="decrease" aria-label="Decrease easy words">-</button>
+                    <input type="number" value="0" min="0" step="1" data-role="easy-count" aria-label="Easy words">
+                    <button class="stepper-btn" type="button" data-action="increase" aria-label="Increase easy words">+</button>
+                  </div>
+                </td>
+                <td class="score-cell" data-label="Medium (x2)">
+                  <div class="stepper">
+                    <button class="stepper-btn" type="button" data-action="decrease" aria-label="Decrease medium words">-</button>
+                    <input type="number" value="0" min="0" step="1" data-role="medium-count" aria-label="Medium words">
+                    <button class="stepper-btn" type="button" data-action="increase" aria-label="Increase medium words">+</button>
+                  </div>
+                </td>
+                <td class="score-cell" data-label="Hard (x3)">
+                  <div class="stepper">
+                    <button class="stepper-btn" type="button" data-action="decrease" aria-label="Decrease hard words">-</button>
+                    <input type="number" value="0" min="0" step="1" data-role="hard-count" aria-label="Hard words">
+                    <button class="stepper-btn" type="button" data-action="increase" aria-label="Increase hard words">+</button>
+                  </div>
+                </td>
+                <td class="score-cell" data-label="Forbidden Words">
+                  <div class="stepper">
+                    <button class="stepper-btn" type="button" data-action="decrease" aria-label="Decrease forbidden words">-</button>
+                    <input type="number" value="0" min="0" step="1" data-role="forbidden-count" aria-label="Forbidden words">
+                    <button class="stepper-btn" type="button" data-action="increase" aria-label="Increase forbidden words">+</button>
+                  </div>
+                </td>
                 <td class="total-cell" data-label="Total">0</td>
               </tr>
             </tbody>
@@ -521,13 +622,45 @@
         const cell = document.createElement("td");
         cell.className = "score-cell";
         cell.setAttribute("data-label", dataLabel || ariaLabel);
+        const stepper = document.createElement("div");
+        stepper.className = "stepper";
+
+        const decreaseButton = document.createElement("button");
+        decreaseButton.type = "button";
+        decreaseButton.className = "stepper-btn";
+        decreaseButton.textContent = "-";
+        decreaseButton.dataset.action = "decrease";
+        decreaseButton.setAttribute("aria-label", `Decrease ${ariaLabel}`);
+
         const input = document.createElement("input");
         input.type = "number";
         input.value = value;
+        input.min = "0";
+        input.step = "1";
         input.setAttribute("data-role", role);
         input.setAttribute("aria-label", ariaLabel);
-        cell.appendChild(input);
+
+        const increaseButton = document.createElement("button");
+        increaseButton.type = "button";
+        increaseButton.className = "stepper-btn";
+        increaseButton.textContent = "+";
+        increaseButton.dataset.action = "increase";
+        increaseButton.setAttribute("aria-label", `Increase ${ariaLabel}`);
+
+        stepper.append(decreaseButton, input, increaseButton);
+        cell.appendChild(stepper);
         return cell;
+      }
+
+      function adjustCount(input, delta) {
+        const current = Number(input.value);
+        const safe = Number.isNaN(current) ? 0 : current;
+        let next = safe + delta;
+        const min = input.min === "" ? null : Number(input.min);
+        if (min !== null && !Number.isNaN(min)) {
+          next = Math.max(next, min);
+        }
+        input.value = next.toString();
       }
 
       function updateTotals() {
@@ -635,6 +768,18 @@
         const root = scope || table.tBodies[0];
         root.querySelectorAll('input[type="number"]').forEach((input) => {
           bindOnce(input, "input", updateTotals);
+        });
+        root.querySelectorAll(".stepper-btn").forEach((button) => {
+          bindOnce(button, "click", () => {
+            const stepper = button.closest(".stepper");
+            const input = stepper ? stepper.querySelector('input[type="number"]') : null;
+            if (!input) {
+              return;
+            }
+            const delta = button.dataset.action === "increase" ? 1 : -1;
+            adjustCount(input, delta);
+            updateTotals();
+          });
         });
         root.querySelectorAll('[data-role="group-name"]').forEach((input) => {
           bindOnce(input, "input", () => {
