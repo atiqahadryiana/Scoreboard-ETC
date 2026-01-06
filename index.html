@@ -280,6 +280,94 @@
         button {
           width: 100%;
         }
+
+        .table-wrap {
+          overflow: visible;
+          border: none;
+          background: transparent;
+        }
+
+        table {
+          min-width: 0;
+          border-collapse: separate;
+          border-spacing: 0 14px;
+        }
+
+        thead {
+          display: none;
+        }
+
+        tbody,
+        tr,
+        td {
+          display: block;
+          width: 100%;
+        }
+
+        tbody tr {
+          background: #fffdf8;
+          border: 1px solid var(--grid);
+          border-radius: 18px;
+          padding: 14px;
+          box-shadow: var(--shadow);
+        }
+
+        tbody tr.leader {
+          background: #ffe8c6;
+          border-color: #d9b083;
+        }
+
+        tbody td {
+          border: none;
+          padding: 10px 0;
+        }
+
+        tbody td::before {
+          content: attr(data-label);
+          display: block;
+          font-size: 0.7rem;
+          text-transform: uppercase;
+          letter-spacing: 0.08em;
+          color: var(--muted);
+          margin-bottom: 6px;
+        }
+
+        .group-cell {
+          gap: 10px;
+        }
+
+        .avatar {
+          width: 44px;
+          height: 44px;
+        }
+
+        .total-cell {
+          text-align: left;
+          font-size: 1rem;
+        }
+
+        .leaderboard ol {
+          list-style: none;
+          padding: 0;
+          display: grid;
+          gap: 10px;
+          counter-reset: rank;
+        }
+
+        .leaderboard li {
+          background: #fffdf8;
+          border: 1px solid var(--grid);
+          border-radius: 14px;
+          padding: 10px 12px;
+          box-shadow: var(--shadow);
+        }
+
+        .leaderboard li::before {
+          counter-increment: rank;
+          content: counter(rank) ". ";
+          font-weight: 600;
+          color: var(--accent-dark);
+        }
       }
     </style>
   </head>
@@ -310,7 +398,7 @@
             </thead>
             <tbody>
               <tr>
-                <td class="group-cell">
+                <td class="group-cell" data-label="Group">
                   <div class="avatar" aria-hidden="true"></div>
                   <div class="group-info">
                     <input type="text" value="Group 2" data-role="group-name" aria-label="Group name">
@@ -319,14 +407,14 @@
                     </label>
                   </div>
                 </td>
-                <td class="score-cell"><input type="number" value="0" data-role="easy-count" aria-label="Crimson Owls easy words"></td>
-                <td class="score-cell"><input type="number" value="0" data-role="medium-count" aria-label="Crimson Owls medium words"></td>
-                <td class="score-cell"><input type="number" value="0" data-role="hard-count" aria-label="Crimson Owls hard words"></td>
-                <td class="score-cell"><input type="number" value="0" data-role="forbidden-count" aria-label="Crimson Owls forbidden words"></td>
-                <td class="total-cell">0</td>
+                <td class="score-cell" data-label="Easy (x1)"><input type="number" value="0" data-role="easy-count" aria-label="Crimson Owls easy words"></td>
+                <td class="score-cell" data-label="Medium (x2)"><input type="number" value="0" data-role="medium-count" aria-label="Crimson Owls medium words"></td>
+                <td class="score-cell" data-label="Hard (x3)"><input type="number" value="0" data-role="hard-count" aria-label="Crimson Owls hard words"></td>
+                <td class="score-cell" data-label="Forbidden Words"><input type="number" value="0" data-role="forbidden-count" aria-label="Crimson Owls forbidden words"></td>
+                <td class="total-cell" data-label="Total">0</td>
               </tr>
               <tr>
-                <td class="group-cell">
+                <td class="group-cell" data-label="Group">
                   <div class="avatar" aria-hidden="true"></div>
                   <div class="group-info">
                     <input type="text" value="Group 3" data-role="group-name" aria-label="Group name">
@@ -335,14 +423,14 @@
                     </label>
                   </div>
                 </td>
-                <td class="score-cell"><input type="number" value="0" data-role="easy-count" aria-label="Golden Foxes easy words"></td>
-                <td class="score-cell"><input type="number" value="0" data-role="medium-count" aria-label="Golden Foxes medium words"></td>
-                <td class="score-cell"><input type="number" value="0" data-role="hard-count" aria-label="Golden Foxes hard words"></td>
-                <td class="score-cell"><input type="number" value="0" data-role="forbidden-count" aria-label="Golden Foxes forbidden words"></td>
-                <td class="total-cell">0</td>
+                <td class="score-cell" data-label="Easy (x1)"><input type="number" value="0" data-role="easy-count" aria-label="Golden Foxes easy words"></td>
+                <td class="score-cell" data-label="Medium (x2)"><input type="number" value="0" data-role="medium-count" aria-label="Golden Foxes medium words"></td>
+                <td class="score-cell" data-label="Hard (x3)"><input type="number" value="0" data-role="hard-count" aria-label="Golden Foxes hard words"></td>
+                <td class="score-cell" data-label="Forbidden Words"><input type="number" value="0" data-role="forbidden-count" aria-label="Golden Foxes forbidden words"></td>
+                <td class="total-cell" data-label="Total">0</td>
               </tr>
               <tr>
-                <td class="group-cell">
+                <td class="group-cell" data-label="Group">
                   <div class="avatar" aria-hidden="true"></div>
                   <div class="group-info">
                     <input type="text" value="Group 5" data-role="group-name" aria-label="Group name">
@@ -351,11 +439,11 @@
                     </label>
                   </div>
                 </td>
-                <td class="score-cell"><input type="number" value="0" data-role="easy-count" aria-label="Slate Wolves easy words"></td>
-                <td class="score-cell"><input type="number" value="0" data-role="medium-count" aria-label="Slate Wolves medium words"></td>
-                <td class="score-cell"><input type="number" value="0" data-role="hard-count" aria-label="Slate Wolves hard words"></td>
-                <td class="score-cell"><input type="number" value="0" data-role="forbidden-count" aria-label="Slate Wolves forbidden words"></td>
-                <td class="total-cell">0</td>
+                <td class="score-cell" data-label="Easy (x1)"><input type="number" value="0" data-role="easy-count" aria-label="Slate Wolves easy words"></td>
+                <td class="score-cell" data-label="Medium (x2)"><input type="number" value="0" data-role="medium-count" aria-label="Slate Wolves medium words"></td>
+                <td class="score-cell" data-label="Hard (x3)"><input type="number" value="0" data-role="hard-count" aria-label="Slate Wolves hard words"></td>
+                <td class="score-cell" data-label="Forbidden Words"><input type="number" value="0" data-role="forbidden-count" aria-label="Slate Wolves forbidden words"></td>
+                <td class="total-cell" data-label="Total">0</td>
               </tr>
             </tbody>
           </table>
@@ -429,14 +517,15 @@
         return Number.isNaN(value) ? 0 : value;
       }
 
-      function createCountCell(role, label, value) {
+      function createCountCell(role, ariaLabel, value, dataLabel) {
         const cell = document.createElement("td");
         cell.className = "score-cell";
+        cell.setAttribute("data-label", dataLabel || ariaLabel);
         const input = document.createElement("input");
         input.type = "number";
         input.value = value;
         input.setAttribute("data-role", role);
-        input.setAttribute("aria-label", label);
+        input.setAttribute("aria-label", ariaLabel);
         cell.appendChild(input);
         return cell;
       }
@@ -483,6 +572,7 @@
 
         const groupCell = document.createElement("td");
         groupCell.className = "group-cell";
+        groupCell.setAttribute("data-label", "Group");
         const avatar = document.createElement("div");
         avatar.className = "avatar";
         avatar.setAttribute("aria-hidden", "true");
@@ -509,13 +599,14 @@
         groupCell.append(avatar, groupInfo);
         row.appendChild(groupCell);
 
-        row.appendChild(createCountCell("easy-count", "Easy words", "0"));
-        row.appendChild(createCountCell("medium-count", "Medium words", "0"));
-        row.appendChild(createCountCell("hard-count", "Hard words", "0"));
-        row.appendChild(createCountCell("forbidden-count", "Forbidden words", "0"));
+        row.appendChild(createCountCell("easy-count", "Easy words", "0", "Easy (x1)"));
+        row.appendChild(createCountCell("medium-count", "Medium words", "0", "Medium (x2)"));
+        row.appendChild(createCountCell("hard-count", "Hard words", "0", "Hard (x3)"));
+        row.appendChild(createCountCell("forbidden-count", "Forbidden words", "0", "Forbidden Words"));
 
         const totalCell = document.createElement("td");
         totalCell.className = "total-cell";
+        totalCell.setAttribute("data-label", "Total");
         totalCell.textContent = "0";
         row.appendChild(totalCell);
 
